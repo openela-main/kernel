@@ -49,10 +49,10 @@
 # define buildid .local
 
 %define specversion 4.18.0
-%define pkgrelease 553.192.1.el8_10
+%define pkgrelease 553.193.1.el8_10
 
 # allow pkg_release to have configurable %%{?dist} tag
-%define specrelease 553.192.1%{?dist}
+%define specrelease 553.193.1%{?dist}
 
 %define pkg_release %{specrelease}%{?buildid}
 
@@ -2776,6 +2776,10 @@ fi
 #
 #
 %changelog
+* Wed Dec 02 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [4.18.0-553.193.1.el8_10]
+- netfilter: nf_conntrack: avoid truncating IPv6 nexthdr offset (CKI Backport Bot) [RHEL-319353] {CVE-2026-139281}
+- powerpc/iommu: Fix the overflow validation in iommu_tce_check_ioba (Mamatha Inamdar) [RHEL-316108] {CVE-2026-98282}
+
 * Wed Dec 02 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [4.18.0-553.192.1.el8_10]
 - KVM: s390: Take srcu when importing watchpoint data (CKI Backport Bot) [RHEL-293901] {CVE-2026-89922}
 - Bluetooth: RFCOMM: connect the session socket without rfcomm_mutex (CKI Backport Bot) [RHEL-298635] {CVE-2026-89569}
