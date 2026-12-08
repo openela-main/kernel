@@ -1,19 +1,19 @@
-From 2f9a29d7c45ad3897acfe441769bf5a0d1b40c12 Mon Sep 17 00:00:00 2001
+From e7e9bca41c7f601590c8979cd720f21c72a09255 Mon Sep 17 00:00:00 2001
 From: Alex Burmashev <alexander.burmashev@oracle.com>
-Date: Fri, 20 Nov 2026 08:36:59 +0000
-Subject: [PATCH] Update OpenELA debranding patch
+Date: Tue, 8 Dec 2026 09:56:58 +0000
+Subject: [PATCH] Update 0001-Debrand-for-OpenELA.patch
 
 ---
  SPECS/kernel.spec | 54 +++++++++++++++++++----------------------------
  1 file changed, 22 insertions(+), 32 deletions(-)
 
 diff --git a/SPECS/kernel.spec b/SPECS/kernel.spec
-index e9898be..fef8847 100644
+index ccb5492..e56c96f 100644
 --- a/SPECS/kernel.spec
 +++ b/SPECS/kernel.spec
-@@ -908,21 +908,16 @@ Source83: kernel.sbat.template
- Source84: mod-internal.list
- Source85: mod-partner.list
+@@ -910,21 +910,16 @@ Source85: mod-partner.list
+
+ Source88: uki.cmdline
 
 -Source100: rheldup3.x509
 -Source101: rhelkpatch1.x509
@@ -41,7 +41,7 @@ index e9898be..fef8847 100644
  %define ima_cert_name ima.cer
 
  Source150: dracut-virt.conf
-@@ -979,6 +974,7 @@ Patch1: patch-%{patchversion}-redhat.patch
+@@ -981,6 +976,7 @@ Patch1: patch-%{patchversion}-redhat.patch
 
  # empty final patch to facilitate testing of kernel patches
  Patch999999: linux-kernel-test.patch
@@ -49,7 +49,7 @@ index e9898be..fef8847 100644
 
  # END OF PATCH DEFINITIONS
 
-@@ -1281,11 +1277,11 @@ Summary: gcov graph and source files for coverage data collection.\
+@@ -1283,11 +1279,11 @@ Summary: gcov graph and source files for coverage data collection.\
  %{nil}
 
  %package -n kernel-abi-stablelists
@@ -64,7 +64,7 @@ index e9898be..fef8847 100644
  external Linux kernel modules, and a yum plugin to aid enforcement.
 
  %if %{with_kabidw_base}
-@@ -1294,8 +1290,8 @@ Summary: The baseline dataset for kABI verification using DWARF data
+@@ -1296,8 +1292,8 @@ Summary: The baseline dataset for kABI verification using DWARF data
  Group: System Environment/Kernel
  AutoReqProv: no
  %description kernel-kabidw-base-internal
@@ -75,7 +75,7 @@ index e9898be..fef8847 100644
  %endif
 
  #
-@@ -1382,7 +1378,7 @@ Requires: kernel%{?1:-%{1}}-modules-core-uname-r = %{KVERREL}%{uname_suffix %{?1
+@@ -1384,7 +1380,7 @@ Requires: kernel%{?1:-%{1}}-modules-core-uname-r = %{KVERREL}%{uname_suffix %{?1
  AutoReq: no\
  AutoProv: yes\
  %description %{?1:%{1}-}modules-internal\
@@ -84,7 +84,7 @@ index e9898be..fef8847 100644
  %{nil}
 
  #
-@@ -1541,7 +1537,7 @@ Requires: kernel%{?1:-%{1}}-modules-uname-r = %{KVERREL}%{uname_suffix %{?1:%{1}
+@@ -1543,7 +1539,7 @@ Requires: kernel%{?1:-%{1}}-modules-uname-r = %{KVERREL}%{uname_suffix %{?1:%{1}
  AutoReq: no\
  AutoProv: yes\
  %description %{?1:%{1}-}modules-partner\
@@ -93,7 +93,7 @@ index e9898be..fef8847 100644
  %{nil}
 
  # Now, each variant package.
-@@ -1733,6 +1729,7 @@ ApplyOptionalPatch patch-%{patchversion}-redhat.patch
+@@ -1735,6 +1731,7 @@ ApplyOptionalPatch patch-%{patchversion}-redhat.patch
  %endif
 
  ApplyOptionalPatch linux-kernel-test.patch
@@ -101,7 +101,7 @@ index e9898be..fef8847 100644
 
  # END OF PATCH APPLICATIONS
 
-@@ -1809,8 +1806,8 @@ done
+@@ -1811,8 +1808,8 @@ done
  # Add DUP and kpatch certificates to system trusted keys for RHEL
  %if 0%{?rhel}
  %if %{signkernel}%{signmodules}
@@ -112,7 +112,7 @@ index e9898be..fef8847 100644
  openssl x509 -inform der -in %{SOURCE102} -out rhelimaca1.pem
  openssl x509 -inform der -in %{SOURCE105} -out nvidiagpuoot001.pem
  openssl x509 -inform der -in %{SOURCE106} -out nvidiajetsonsoc.pem
-@@ -1832,7 +1829,7 @@ done
+@@ -1834,7 +1831,7 @@ done
  # Adjust FIPS module name for RHEL
  %if 0%{?rhel}
  for i in *.config; do
@@ -121,7 +121,7 @@ index e9898be..fef8847 100644
  done
  %endif
 
-@@ -2519,15 +2516,8 @@ BuildKernel() {
+@@ -2521,15 +2518,8 @@ BuildKernel() {
 
  %if %{signkernel}
 
@@ -140,4 +140,4 @@ index e9898be..fef8847 100644
          if [ ! -s $KernelUnifiedImage.signed ]; then
            echo "pesigning failed"
 --
-2.52.0
+2.52.1
