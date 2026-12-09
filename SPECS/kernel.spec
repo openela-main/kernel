@@ -176,15 +176,15 @@ Summary: The Linux kernel
 # define buildid .local
 %define specversion 5.14.0
 %define patchversion 5.14
-%define pkgrelease 741.32.1
+%define pkgrelease 741.33.1
 %define kversion 5
-%define tarfile_release 5.14.0-741.32.1.el9_9
+%define tarfile_release 5.14.0-741.33.1.el9_9
 # This is needed to do merge window version magic
 %define patchlevel 14
 # This allows pkg_release to have configurable %%{?dist} tag
-%define specrelease 741.32.1%{?buildid}%{?dist}
+%define specrelease 741.33.1%{?buildid}%{?dist}
 # This defines the kabi tarball version
-%define kabiversion 5.14.0-741.32.1.el9_9
+%define kabiversion 5.14.0-741.33.1.el9_9
 
 #
 # End of genspec.sh variables
@@ -3873,8 +3873,40 @@ fi
 #
 #
 %changelog
-* Tue Dec 08 2026 Release Engineering <releng@openela.org> - %{specversion}
+* Wed Dec 09 2026 Release Engineering <releng@openela.org> - %{specversion}
 - Debranding patches copied from Rocky Linux (Louis Abel and Sherif Nagy from RESF)
+
+* Tue Dec 08 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-741.33.1.el9_9]
+- serial: 8250_dw: unregister 8250 port if clk_notifier_register() fails (Aristeu Rozanski) [RHEL-317945] {CVE-2026-53384}
+- assoc_array: don't chain a new shortcut onto an existing one (Rafael Aquini) [RHEL-321623] {CVE-2026-99567}
+- assoc_array: choose between splitting a node and a shortcut without gotos (Rafael Aquini) [RHEL-321623] {CVE-2026-99567}
+- assoc_array: move shortcut creation into a function of its own (Rafael Aquini) [RHEL-321623] {CVE-2026-99567}
+- assoc_array: move node splitting into a function of its own (Rafael Aquini) [RHEL-321623] {CVE-2026-99567}
+- assoc_array: fill the segment cache in one place (Rafael Aquini) [RHEL-321623] {CVE-2026-99567}
+- assoc_array: move in-place insertion into a function of its own (Rafael Aquini) [RHEL-321623] {CVE-2026-99567}
+- assoc_array: don't lose objects when a root shortcut is split at level 4 (Rafael Aquini) [RHEL-321623] {CVE-2026-99567}
+- assoc_array: don't lose objects when a shortcut is split on a word boundary (Rafael Aquini) [RHEL-321623] {CVE-2026-99567}
+- assoc_array: Avoid open coded arithmetic in allocator arguments (Rafael Aquini) [RHEL-321623] {CVE-2026-99567}
+- md: reject v0.90 arrays with too many devices (CKI Backport Bot) [RHEL-319489] {CVE-2026-139683}
+- KVM: s390: pci: Fix handling of AIF enable without AISB (CKI Backport Bot) [RHEL-297849] {CVE-2026-68454}
+- HID: wacom: Fix Use-After-Free in wacom_bamboo_pad (Benjamin Tissoires) [RHEL-311459] {CVE-2026-99490}
+- HID: wacom: Setup SW_MUTE_DEVICE according to the order of input registration (Benjamin Tissoires) [RHEL-311475] {CVE-2026-99491}
+- HID: wacom: Write shared touch initial status only once (Benjamin Tissoires) [RHEL-311475] {CVE-2026-99491}
+- HID: wacom: Fix Use-After-Free in wacom_intuos_pad (Benjamin Tissoires) [RHEL-311475] {CVE-2026-99491}
+- HID: wacom: Advertise SW_MUTE_DEVICE capability prior to registration (Benjamin Tissoires) [RHEL-311475] {CVE-2026-99491}
+- HID: wacom: Use hdev->product in wacom_setup_touch_input_capabilities (Benjamin Tissoires) [RHEL-311475] {CVE-2026-99491}
+- HID: wacom: fix OOB read in wacom_wac_pen_serial_enforce() (Benjamin Tissoires) [RHEL-304117] {CVE-2026-98499}
+- HID: wacom: validate report length in wacom_intuos_pro2_bt_irq (Benjamin Tissoires) [RHEL-315350] {CVE-2026-89999}
+- HID: intel-thc-hid: intel-quickspi: bound GET_REPORT response to the caller buffer (Benjamin Tissoires) [RHEL-294231] {CVE-2026-89619}
+- HID: rmi: fix OOB access with undersized RMI reports (Benjamin Tissoires) [RHEL-293856] {CVE-2026-90000}
+- HID: bpf: serialize device reference release in struct_ops destroy path (Benjamin Tissoires) [RHEL-293842] {CVE-2026-90001}
+- HID: intel-thc-hid: intel-quickspi: validate report size before copy (Benjamin Tissoires) [RHEL-271386] {CVE-2026-89620}
+- HID: wacom: Fix OOB write in wacom_hid_set_device_mode() (Benjamin Tissoires) [RHEL-232279] {CVE-2026-63916}
+- HID: wacom: fix slab-out-of-bounds write in wacom_wac_queue_insert (Benjamin Tissoires) [RHEL-226648] {CVE-2026-64366}
+- HID: core: Add printk_ratelimited variants to hid_warn() etc (Benjamin Tissoires) [RHEL-226648] {CVE-2026-64366}
+- nvme: Add the DHCHAP maximum HD IDs (CKI Backport Bot) [RHEL-293211] {CVE-2026-90230}
+- nvmet: fix heap out-of-bounds read in nvmet_auth_negotiate() (CKI Backport Bot) [RHEL-293211] {CVE-2026-90230}
+- i3c: master: svc: bound IBI payload to the requested max_payload_len (CKI Backport Bot) [RHEL-262928] {CVE-2026-80951}
 
 * Mon Dec 07 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [5.14.0-741.32.1.el9_9]
 - ovl: reject different lower idmaps on the same fs (CKI Backport Bot) [RHEL-321838] {CVE-2026-143050}
