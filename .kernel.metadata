@@ -1,3 +1,3 @@
-fda2671d2f560a7799ac1c9e44e2bfcdf98eae77e9065e4f5e29916ea486f05b SOURCES/kernel-abi-stablelists-6.12.0-264.25.1.el10_3.tar.xz
-067f606a4508d7f068254c376c24f0853c3a01a035e5a0d1cb75c3987f3683bf SOURCES/kernel-kabi-dw-6.12.0-264.25.1.el10_3.tar.xz
-d552a2b8914062e641f61024b02d1d6b0acbc6eccf67d9d9fe9652338a211ab8 SOURCES/linux-6.12.0-264.25.1.el10_3.tar.xz
+028857e63c9e0e0464dbda7ca4b31206720b11e810eae2f5bac1ed5c04ad4305 SOURCES/kernel-kabi-dw-6.12.0-264.27.1.el10_3.tar.xz
+788ac8cd34fec7a31968a3fdd4c8bfd52e12f2a5c618d52cd7a7362d75b8d079 SOURCES/linux-6.12.0-264.27.1.el10_3.tar.xz
+4266ce034976a460d83cd72c13bfcf17429010d5c397ed0c289f6181fcc01bb4 SOURCES/kernel-abi-stablelists-6.12.0-264.27.1.el10_3.tar.xz
