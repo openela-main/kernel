@@ -49,10 +49,10 @@
 # define buildid .local
 
 %define specversion 4.18.0
-%define pkgrelease 553.199.1.el8_10
+%define pkgrelease 553.200.1.el8_10
 
 # allow pkg_release to have configurable %%{?dist} tag
-%define specrelease 553.199.1%{?dist}
+%define specrelease 553.200.1%{?dist}
 
 %define pkg_release %{specrelease}%{?buildid}
 
@@ -596,6 +596,7 @@ Requires(preun): systemd >= 200\
 Conflicts: xfsprogs < 4.3.0-1\
 Conflicts: xorg-x11-drv-vmmouse < 13.0.99\
 Conflicts: kexec-tools < 2.0.20-8\
+Conflicts: WALinuxAgent-udev < 2.7.0.6-9\
 %{expand:%%{?kernel%{?1:_%{1}}_conflicts:Conflicts: %%{kernel%{?1:_%{1}}_conflicts}}}\
 %{expand:%%{?kernel%{?1:_%{1}}_obsoletes:Obsoletes: %%{kernel%{?1:_%{1}}_obsoletes}}}\
 %{expand:%%{?kernel%{?1:_%{1}}_provides:Provides: %%{kernel%{?1:_%{1}}_provides}}}\
@@ -2776,6 +2777,73 @@ fi
 #
 #
 %changelog
+* Wed Dec 16 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [4.18.0-553.200.1.el8_10]
+- selinux: check MAP_SHARED_VALIDATE mappings as shared (CKI Backport Bot) [RHEL-330474] {CVE-2026-143533}
+- xarray: fix index jumping backwards in xas_find() (CKI Backport Bot) [RHEL-330483] {CVE-2026-143528}
+- NFSv4.1: zero referring call lists before decoding (Olga Kornievskaia) [RHEL-300270] {CVE-2026-90104}
+- NFSv4: remove callback IDR entry on client allocation failure (Olga Kornievskaia) [RHEL-310373] {CVE-2026-90151}
+- NFSD: Prevent client use-after-free during close_lru reaping (Olga Kornievskaia) [RHEL-293728] {CVE-2026-90037}
+- Consolidate the revocation-path client unpin (Olga Kornievskaia) [RHEL-293728]
+- NFSD: Prevent lock owner use-after-free during client teardown (Olga Kornievskaia) [RHEL-316272] {CVE-2026-89662}
+- SUNRPC: always drain cache_cleaner before destroying a cache_detail (Olga Kornievskaia) [RHEL-315431] {CVE-2026-89548}
+- svcrdma: Fix pcl_for_each_segment for empty chunks (Olga Kornievskaia) [RHEL-294954] {CVE-2026-89532}
+- ALSA: timer: Protect the slave instance flags with the timer lock (Jaroslav Kysela) [RHEL-325243] {CVE-2026-143483}
+- ALSA: pcm: Protect delay DMA sync in forward and rewind, too (Jaroslav Kysela) [RHEL-321338] {CVE-2026-142910}
+- nvmet-tcp: only wait for in-capsule data for inline SGLs (CKI Backport Bot) [RHEL-325401] {CVE-2026-143514}
+- smb: client: clear ce->tgthint in free_tgts() (Alisher Mazhirinov) [RHEL-294413] {CVE-2026-89636}
+- smb: client: fix rlist race and missing initialization (Alisher Mazhirinov) [RHEL-292409] {CVE-2026-98174}
+- mm/khugepaged: fix ->anon_vma race (Rafael Aquini) [RHEL-327131] {CVE-2023-52935}
+- tcp: Fix the SO_REUSEPORT bind cache admitting a conflicting socket (CKI Backport Bot) [RHEL-326851] {CVE-2026-143532}
+- ASoC: SOF: ipc3-control: Fix TOCTOU in bytes_put and bytes_get (CKI Backport Bot) [RHEL-326630] {CVE-2026-72301}
+- ALSA: pcm: wake linked drain waiters on unlink (CKI Backport Bot) [RHEL-326412] {CVE-2026-80716}
+- ALSA: pcm: Protect delay DMA sync against concurrent HW_FREE (CKI Backport Bot) [RHEL-324432] {CVE-2026-142913}
+- ALSA: vmaster: Protect follower lookup and setup (CKI Backport Bot) [RHEL-324473] {CVE-2026-142903}
+- ALSA: cs46xx: fix unit mismatch in DSP code area bounds check (CKI Backport Bot) [RHEL-324176] {CVE-2026-142836}
+- calipso: do not charge request socket options to the listener (Ondrej Mosnacek) [RHEL-322918] {CVE-2025-38181 CVE-2026-143254}
+- net: 8139cp: keep Rx masked while NAPI is scheduled (CKI Backport Bot) [RHEL-322480] {CVE-2026-143273}
+- drm/vmwgfx: validate backup buffer size in command buffer processing (Jocelyn Falempe) [RHEL-295269]
+- drm/amdkfd: fix list_del corruption in kfd_criu_resume_svm (Jocelyn Falempe) [RHEL-301589] {CVE-2026-72449}
+- drm/vmwgfx: fix guest_memory_dirty bitfield clobbered as size (Jocelyn Falempe) [RHEL-295044] {CVE-2026-80702}
+- drm/amdgpu: Reject UVD message with invalid number of h265 refs (Jocelyn Falempe) [RHEL-294795] {CVE-2026-80909}
+- drm/nouveau: unsubscribe the channel-kill event before the fence context (Jocelyn Falempe) [RHEL-309238] {CVE-2026-89803}
+- cipso: stop modifying live ip_options_rcu (CKI Backport Bot) [RHEL-319602] {CVE-2026-139788}
+- cipso: fix optlen corruption in cipso_v4_delopt() (CKI Backport Bot) [RHEL-319602] {CVE-2026-139788}
+- ALSA: jack: Fix kctl free at error in snd_jack_kctl_new() (CKI Backport Bot) [RHEL-319126] {CVE-2026-139388}
+- bpf: Disable preemption in __bpf_get_stack (CKI Backport Bot) [RHEL-315405] {CVE-2026-89580}
+- RDMA/mana_ib: Fix memory corruption in QP creation error paths (Evgenii Kolesnikov) [RHEL-249284]
+- RDMA/mana_ib: Use ethernet adapter caps for CQ size validation (Evgenii Kolesnikov) [RHEL-244398]
+- net: mana: Fix XDP_REDIRECT of pre-allocated RX buffers (Evgenii Kolesnikov) [RHEL-244398]
+- net: mana: Switch to page pool for jumbo frames (Evgenii Kolesnikov) [RHEL-244398]
+- net: mana: Improve mana_set_channels() in low mem conditions (Evgenii Kolesnikov) [RHEL-244398]
+- net: mana: Implement get_ringparam/set_ringparam for mana (Evgenii Kolesnikov) [RHEL-244398]
+- net: mana: Add page pool for RX buffers (Evgenii Kolesnikov) [RHEL-244398]
+- redhat: Add Conflicts for WALinuxAgent-udev < 2.7.0.6-9 (Evgenii Kolesnikov) [RHEL-244398]
+- RDMA/mana_ib: Use virtual address in dma regions for MRs (Evgenii Kolesnikov) [RHEL-244398]
+- net: mana: Ring doorbell at 4 CQ wraparounds (Evgenii Kolesnikov) [RHEL-244398]
+- RDMA/mana_ib: Fix integer overflow during queue creation (Evgenii Kolesnikov) [RHEL-244398]
+- net: mana: Use kcalloc() instead of kzalloc() (Mohammed Gamal) [RHEL-244398]
+- RDMA/mana_ib: Ensure variable err is initialized (Evgenii Kolesnikov) [RHEL-244398]
+- RDMA/mana_ib: Ignore optional access flags for MRs (Maxim Levitsky) [RHEL-244398]
+- RDMA/mana_ib: Fix bug in creation of dma regions (Maxim Levitsky) [RHEL-244398]
+- net: mana: Set tx_packets to post gso processing packet count (Maxim Levitsky) [RHEL-244398]
+- net/mana: fix warning in the writer of client oob (Maxim Levitsky) [RHEL-244398]
+- net: mana: Reduce waiting time if HWC not responding (Evgenii Kolesnikov) [RHEL-244398]
+- net: mana: Handle unsupported HWC commands (Evgenii Kolesnikov) [RHEL-244398]
+- net: mana: Fix error handling in mana_create_txq/rxq's NAPI cleanup (Maxim Levitsky) [RHEL-244398] {CVE-2024-46784}
+- net: mana: Fix doorbell out of order violation and avoid unnecessary doorbell rings (Maxim Levitsky) [RHEL-244398]
+- net: mana: Fix the extra HZ in mana_hwc_send_request (Maxim Levitsky) [RHEL-244398]
+- net: mana: Fix race of mana_hwc_post_rx_wqe and new hwc response (Maxim Levitsky) [RHEL-244398]
+- net: mana: Support holes in device list reply msg (Evgenii Kolesnikov) [RHEL-244398]
+- net: mana: Fix RX buf alloc_size alignment and atomic op panic (Evgenii Kolesnikov) [RHEL-244398] {CVE-2024-45001}
+- net: mana: Allow variable size indirection table (Evgenii Kolesnikov) [RHEL-244398]
+- net: mana: Avoid open coded arithmetic (Evgenii Kolesnikov) [RHEL-244398]
+- RDMA/mana_ib: Prefer struct_size over open coded arithmetic (Evgenii Kolesnikov) [RHEL-244398]
+- net: mana: Add flex array to struct mana_cfg_rx_steer_req_v2 (Evgenii Kolesnikov) [RHEL-244398]
+- vdpa_sim_blk: reject out-of-range sector starts (Stefan Hajnoczi) [RHEL-276143] {CVE-2026-97991}
+- vdpa_sim_blk: make vdpasim_blk_check_range usable by other requests (Stefan Hajnoczi) [RHEL-276143] {CVE-2026-97991}
+- smb: client: cancel reconnect work in clean_demultiplex_info() (CKI Backport Bot) [RHEL-292397] {CVE-2026-98175}
+- i915/vma: use kfree_rcu to make sure vma are freed after a rcu grace period (Dave Airlie) [RHEL-237116]
+
 * Mon Dec 14 2026 CKI KWF Bot <cki-ci-bot+kwf-gitlab-com@redhat.com> [4.18.0-553.199.1.el8_10]
 - nvmet-tcp: advertise a 4 MiB MDTS limit (Chris Leech) [RHEL-294818]
 - nvmet-tcp: fix stale comment on NVMET_TCP_MAXH2CDATA (Chris Leech) [RHEL-294818]
